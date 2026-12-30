@@ -1,5 +1,5 @@
 /* =========================================================
-   Maison Meree des Crêpes : interactions du site
+   O'Best Food : interactions du site
    Aucune dépendance externe. Le panier reste local et la
    commande se termine dans WhatsApp.
    ========================================================= */
@@ -18,6 +18,7 @@
   const CATEGORY_BY_ID = new Map(CATEGORIES.map((category) => [category.id, category]));
   const PRODUCT_BY_ID = new Map(PRODUCTS_LIST.map((product) => [product.id, product]));
   const MAX_QUANTITY = Number(CONFIG.maxQuantity) || 99;
+  const DELIVERY_FEE = Number(CONFIG.deliveryFee) || 0;
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -156,6 +157,10 @@
 
   function cartHasUnknownPrice() {
     return cart.some((line) => getPrice(PRODUCT_BY_ID.get(line.id)) === null);
+  }
+
+  function deliveryFee() {
+    return cart.length ? DELIVERY_FEE : 0;
   }
 
   /* ---------- Notifications ---------- */
@@ -333,7 +338,7 @@
           : '';
         const action = price === null
           ? `<a class="add-btn" href="${whatsappUrl(
-              `Bonjour Maison Meree des Crêpes, je souhaite connaître le prix de : ${product.name}. Merci !`
+              `Bonjour O'Best Food, je souhaite connaître le prix de : ${product.name}. Merci !`
             )}" target="_blank" rel="noopener noreferrer">Demander le prix</a>`
           : `<button class="add-btn" type="button" data-add-to-cart="${escapeHTML(product.id)}" aria-label="Ajouter ${escapeHTML(
               product.name
@@ -377,7 +382,7 @@
         : '';
       const action = price === null
         ? `<a class="add-btn add-btn--ask" href="${whatsappUrl(
-            `Bonjour Maison Meree des Crêpes, je souhaite connaître le prix de : ${product.name}. Merci !`
+            `Bonjour O'Best Food, je souhaite connaître le prix de : ${product.name}. Merci !`
           )}" target="_blank" rel="noopener noreferrer">Prix ?</a>`
         : `<button class="add-btn add-btn--icon" type="button" data-add-to-cart="${escapeHTML(
             product.id
@@ -524,12 +529,22 @@
       element.hidden = quantity === 0;
     });
 
-    $$('[data-cart-total]').forEach((element) => {
+    const delivery = deliveryFee();
+    const grandTotal = total + delivery;
+    const grandLabel = unknownPrice
+      ? `${formatPrice(grandTotal)} + prix à confirmer`
+      : formatPrice(grandTotal);
+
+    $$('[data-cart-subtotal]').forEach((element) => {
       element.textContent = unknownPrice && total === 0 ? 'Prix à confirmer' : formatPrice(total);
     });
 
+    $$('[data-cart-total]').forEach((element) => {
+      element.textContent = grandLabel;
+    });
+
     $$('[data-cart-float-total]').forEach((element) => {
-      element.textContent = unknownPrice && total === 0 ? 'Prix à confirmer' : formatPrice(total);
+      element.textContent = grandLabel;
     });
 
     if (floatButton) floatButton.hidden = quantity === 0;
@@ -600,7 +615,7 @@
 
     if (getPrice(product) === null) {
       openExternal(
-        whatsappUrl(`Bonjour Maison Meree des Crêpes, je souhaite connaître le prix de : ${product.name}. Merci !`)
+        whatsappUrl(`Bonjour O'Best Food, je souhaite connaître le prix de : ${product.name}. Merci !`)
       );
       return;
     }
@@ -774,7 +789,7 @@
     };
 
     const lines = [
-      'Bonjour Maison Meree des Crêpes 👋',
+      "Bonjour O'Best Food 👋",
       '',
       'Je souhaite passer commande :',
       ''
@@ -789,15 +804,16 @@
     });
 
     lines.push('');
-    lines.push(`Total articles : ${formatPrice(cartTotal())}${cartHasUnknownPrice() ? ' + prix à confirmer' : ''}`);
-    lines.push('Frais de livraison : à confirmer');
+    lines.push(`Sous-total articles : ${formatPrice(cartTotal())}${cartHasUnknownPrice() ? ' + prix à confirmer' : ''}`);
+    lines.push(`Livraison : ${formatPrice(deliveryFee())}`);
+    lines.push(`Total : ${formatPrice(cartTotal() + deliveryFee())}${cartHasUnknownPrice() ? ' + prix à confirmer' : ''}`);
     lines.push('');
     lines.push(`Nom : ${values.name}`);
     lines.push(`Téléphone : ${values.phone}`);
     lines.push(`Quartier / repère : ${values.area}`);
     if (values.note) lines.push(`Note : ${values.note}`);
     lines.push('');
-    lines.push('Merci de confirmer la disponibilité, les frais de livraison et le délai.');
+    lines.push('Merci de confirmer la disponibilité et le délai.');
 
     return lines.join('\n');
   }
@@ -950,7 +966,7 @@
     const update = () => {
       const trigger = triggers[currentIndex];
       if (!trigger || !image) return;
-      const text = trigger.getAttribute('data-caption') || 'La carte Maison Meree';
+      const text = trigger.getAttribute('data-caption') || "La carte O'Best Food";
       image.src = trigger.getAttribute('data-full') || image.src;
       image.alt = `Photo d’illustration : ${text}`;
       if (caption) caption.textContent = text;

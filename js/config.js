@@ -1,14 +1,14 @@
 /* =========================================================
-   Maison Meree des Crêpes — configuration générale
+   O'Best Food : configuration générale
    Les informations ci-dessous proviennent de la fiche fournie.
    Les données non confirmées sont volontairement renvoyées
    vers WhatsApp plutôt qu’inventées.
    ========================================================= */
 
 const SITE_CONFIG = Object.freeze({
-  brand: 'Maison Meree des Crêpes',
-  shortBrand: 'Maison Meree',
-  tagline: 'Kinkin na ka discuté C’est Maison Meree',
+  brand: "O'Best Food",
+  shortBrand: "O'Best Food",
+  tagline: "Kinkin na ka discuté C’est O'Best Food",
   city: 'Yamoussoukro',
   country: 'Côte d’Ivoire',
 
@@ -17,13 +17,15 @@ const SITE_CONFIG = Object.freeze({
   whatsappNumber: '2250757009071',
 
   deliveryLabel: 'Livraison partout à Yamoussoukro',
-  deliveryFeeNote: 'Frais de livraison à confirmer sur WhatsApp',
+  deliveryFee: 500,
+  deliveryFeeNote: 'Frais de livraison : 500 FCFA',
   hoursNote: 'Horaires à confirmer sur WhatsApp',
   addressNote: 'Adresse exacte à confirmer sur WhatsApp',
   paymentNote: 'Aucun paiement n’est traité sur ce site. La commande se confirme dans WhatsApp.',
 
   currency: 'FCFA',
   locale: 'fr-FR',
+  /* Conservée à l'identique pour ne pas perdre les paniers déjà enregistrés. */
   storageKey: 'mmdc-cart-v1',
   maxQuantity: 99,
 
@@ -31,7 +33,7 @@ const SITE_CONFIG = Object.freeze({
     'https://www.google.com/maps/search/?api=1&query=Yamoussoukro%2C+C%C3%B4te+d%27Ivoire',
 
   directMessage:
-    'Bonjour Maison Meree des Crêpes, je souhaite passer une commande. Pouvez-vous me confirmer la disponibilité et les frais de livraison à Yamoussoukro ?',
+    "Bonjour O'Best Food, je souhaite passer une commande. Pouvez-vous me confirmer la disponibilité et la livraison à 500 FCFA à Yamoussoukro ?",
 
   featuredProducts: [
     'crepe-meree',

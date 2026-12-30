@@ -1,5 +1,5 @@
 /* =========================================================
-   Maison Meree des Crêpes — écran de chargement
+   O'Best Food : écran de chargement
    Le voile reste bref, rend le focus au site et n’empêche
    jamais l’accès si une ressource traîne.
    ========================================================= */

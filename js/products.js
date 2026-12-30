@@ -1,5 +1,5 @@
 /* =========================================================
-   Carte Maison Meree des Crêpes
+   Carte O'Best Food
    Source : fiche fournie par le client (2 visuels).
    Les quantités indiquées dans « portion » reprennent les
    mentions « 5 à », « 2 à », « ½ », « entier », etc.
@@ -118,12 +118,12 @@ const PRODUCTS = Object.freeze([
   }),
   Object.freeze({
     id: 'crepe-meree',
-    name: 'Crêpes Meree',
+    name: "Crêpes O'Best",
     category: 'crepes-salees',
     price: 4500,
     portion: '5 pièces',
     description: 'Viande hachée, fromage, alloco',
-    image: 'assets/images/products/crepe-meree.webp'
+    image: 'assets/images/products/crepe-obest.webp'
   }),
   Object.freeze({
     id: 'crepe-viande-hachee-jambon-fromage',

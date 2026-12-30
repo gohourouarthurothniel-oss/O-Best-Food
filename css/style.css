@@ -1,5 +1,5 @@
 /* =========================================================
-   Maison Meree des Crêpes
+   O'Best Food
    Direction : forêt profonde, os, safran. Catalogue vivant.
    Deux fontes (Baloo 2, Nunito Sans). Un seul accent.
    Feuille de styles unique, mobile first, sans dépendance.
@@ -1778,7 +1778,7 @@ html.lenis.lenis-smooth {
   background: var(--accent);
   transform: scaleX(0.333);
   transform-origin: left center;
-  transition: transform 650ms var(--ease-out);
+  transition: transform 550ms var(--ease-out);
 }
 
 .steps-progress__fill::after {
@@ -1793,7 +1793,7 @@ html.lenis.lenis-smooth {
 }
 
 .steps-progress.is-sweep .steps-progress__fill::after {
-  animation: steps-sweep 650ms var(--ease-out);
+  animation: steps-sweep 550ms var(--ease-out);
 }
 
 @keyframes steps-sweep {
@@ -1852,8 +1852,9 @@ html.lenis.lenis-smooth {
 }
 
 .steps-toggle[aria-pressed="true"] {
-  background: var(--canvas);
-  color: var(--accent);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff8ec;
 }
 
 /* Étapes cliquables : le numéro devient une coche quand l’étape est passée. */
@@ -2229,7 +2230,7 @@ html.lenis.lenis-smooth {
     border-color: var(--green-dark);
   }
 
-  .steps-toggle:hover {
+  .steps-toggle:hover:not([aria-pressed="true"]) {
     border-color: var(--accent);
     color: var(--accent);
   }
@@ -3230,11 +3231,36 @@ html.lenis.lenis-smooth {
   line-height: 1.4;
 }
 
+.cart-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cart-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.cart-line strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 .cart-total {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
+  margin-top: 0.3rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line);
 }
 
 .cart-total span {

@@ -1,5 +1,5 @@
 /* =========================================================
-   Maison Meree des Crêpes : mise en scène du héros
+   O'Best Food : mise en scène du héros
    GSAP + ScrollTrigger + Lenis (versions locales dans js/vendor).
    - Entrée orchestrée : lignes de titre masquées, texte en flou doux,
      photo révélée par volet, disque terracotta, étiquette.

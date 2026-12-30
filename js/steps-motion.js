@@ -1,5 +1,5 @@
 /* =========================================================
-   Maison Meree des Crêpes : stepper « Commander »
+   O'Best Food : stepper « Commander »
    Inspiré des composants installés dans .agents/skills :
    - Progress Tracker (AffectUI) : barre animée, coches qui se dessinent,
      lecture automatique qui s'arrête à la première interaction.
@@ -127,7 +127,7 @@
       if (pulseTween) pulseTween.kill();
       pulseTween = gsap.to(pulseState, {
         t: active / 2,
-        duration: changed ? 1.1 : 0.01,
+        duration: changed ? 0.85 : 0.01,
         ease: 'power2.inOut',
         onUpdate: function () {
           placePulse(pulseState.t);
@@ -146,7 +146,7 @@
   function autoplayTick() {
     if (reduce || userPaused || !inView || hovered || focused) return;
     if (Date.now() < resumeAt) return;
-    if (Date.now() - lastChange < 2800) return;
+    if (Date.now() - lastChange < 2200) return;
     setActive((active + 1) % 3, 'auto');
   }
 
@@ -166,6 +166,7 @@
       var index = Number(control.getAttribute('data-step-target')) || 0;
       setActive(index, 'user');
       pauseAutoplay(9000);
+      focused = false;
     });
   });
 
@@ -179,12 +180,25 @@
       if (!userPaused) {
         lastChange = Date.now();
         resumeAt = 0;
+        /* Reprise explicite prioritaire sur les pauses survol/focus : le curseur
+           est sur le bouton et le clic y laisse le focus, sans quoi la démo
+           resterait bloquée indéfiniment. */
+        hovered = false;
+        focused = false;
+      } else if (pulseTween) {
+        /* Pause immédiate : le faisceau se pose sur le nœud courant. */
+        pulseTween.progress(1);
       }
     });
   }
 
-  section.addEventListener('pointerenter', function () { hovered = true; });
-  section.addEventListener('pointerleave', function () { hovered = false; });
+  /* Pause au survol limitée aux contrôles : la section épinglée couvre tout
+     l'écran, écouter la section entière mettrait la démo en pause en permanence. */
+  [$('.steps-stage__copy', section), $('.steps-visual', section)].forEach(function (zone) {
+    if (!zone) return;
+    zone.addEventListener('pointerenter', function () { hovered = true; });
+    zone.addEventListener('pointerleave', function () { hovered = false; });
+  });
   section.addEventListener('focusin', function () { focused = true; });
   section.addEventListener('focusout', function (event) {
     if (!section.contains(event.relatedTarget)) focused = false;
@@ -206,6 +220,8 @@
       var scrollStep = p <= 0.34 ? 0 : (p <= 0.67 ? 1 : 2);
       if (scrollStep !== lastScrollStep) {
         lastScrollStep = scrollStep;
+        /* En pause manuelle, le défilement ne change plus l’étape affichée. */
+        if (userPaused) return;
         if (scrollStep !== active) {
           setActive(scrollStep, 'scroll');
           pauseAutoplay(6000);

@@ -1,6 +1,6 @@
-# Maison Meree des Crêpes — site vitrine & commande WhatsApp
+# O'Best Food — site vitrine & commande WhatsApp
 
-Site **one-page**, statique et sans backend, pour la crêperie **Maison Meree des Crêpes** à
+Site **one-page**, statique et sans backend, pour la crêperie **O'Best Food** à
 Yamoussoukro. Le visiteur parcourt la carte, compose son panier, indique son nom, son téléphone et
 son quartier, puis **la commande est envoyée dans WhatsApp**. Aucun paiement en ligne n'est traité
 par le site.
@@ -72,7 +72,7 @@ O'Best Food/
 ```
 
 Tous les chemins sont **relatifs** : le site fonctionne à la racine d'un domaine comme dans un
-sous-dossier (`https://exemple.com/maison-meree/`).
+sous-dossier (`https://exemple.com/obest-food/`).
 
 ---
 
@@ -88,12 +88,13 @@ Le fichier contient un objet `SITE_CONFIG` gelé. Modifier les valeurs puis enre
 | `phoneHref` | Lien téléphonique | `+2250757009071` |
 | `whatsappNumber` | Numéro WhatsApp au format international, **sans `+`, espaces ni tirets** | `2250757009071` |
 | `deliveryLabel` | Phrase de livraison | `Livraison partout à Yamoussoukro` |
-| `deliveryFeeNote` | Frais de livraison | `Frais de livraison à confirmer sur WhatsApp` |
+| `deliveryFee` | Frais de livraison fixe, ajouté au total du panier | `500` |
+| `deliveryFeeNote` | Frais de livraison | `Frais de livraison : 500 FCFA` |
 | `hoursNote` | Horaires | `Horaires à confirmer sur WhatsApp` |
 | `addressNote` | Adresse | `Adresse exacte à confirmer sur WhatsApp` |
 | `paymentNote` | Mention paiement | Aucun paiement traité sur le site |
 | `directMessage` | Message WhatsApp générique | Demande de commande |
-| `featuredProducts` | IDs des 3 produits vedettes | Crêpes Meree, tacos viande, poulet KFC entier |
+| `featuredProducts` | IDs des 3 produits vedettes | Crêpes O'Best, tacos viande, poulet KFC entier |
 
 **Avant mise en ligne :** vérifier que le `07-57-00-90-71` est bien actif sur WhatsApp. Si le numéro
 change, mettre à jour `whatsappNumber`, `phoneHref`, `phoneDisplay` et le téléphone du JSON-LD dans
@@ -260,7 +261,7 @@ commande de build, puis déployer.
 
 ### 4.3 GitHub Pages
 
-1. Créer un dépôt (nom conseillé : `maison-meree`, sans espace ni apostrophe).
+1. Créer un dépôt (nom conseillé : `obest-food`, sans espace ni apostrophe).
 2. Pousser les fichiers à la racine du dépôt (`index.html` doit être à la racine).
 3. Dans GitHub : *Settings → Pages → Build and deployment*.
 4. Source : **Deploy from a branch** ; Branch : **main** ; Folder : **/ (root)**.
@@ -312,8 +313,9 @@ soumettre l'URL dans Google Search Console.
 - **Validation** : nom (2 caractères minimum), téléphone (8 à 15 chiffres, espaces et séparateurs
   acceptés), quartier/repère (3 caractères minimum). Les messages d'erreur sont reliés aux champs
   par `aria-describedby`.
-- **Message WhatsApp** : contient les articles, quantités, portions, sous-totaux, total, la mention
-  « Frais de livraison : à confirmer », le nom, le téléphone, le quartier et la note éventuelle.
+- **Message WhatsApp** : contient les articles, quantités, portions, sous-total, la ligne
+  « Livraison : 500 FCFA », le total (articles + livraison), le nom, le téléphone, le quartier
+  et la note éventuelle.
 - **Aucun paiement** : le site ne collecte ni ne transmet de données bancaires. La commande est
   confirmée dans WhatsApp.
 - **Sans JavaScript** : un message `noscript` invite à commander directement sur WhatsApp.
@@ -399,6 +401,6 @@ Fonts sous licence SIL Open Font License, icônes SVG dessinées pour le projet,
 
 ## 10. Contact
 
-**Maison Meree des Crêpes** — Yamoussoukro, Côte d'Ivoire
+**O'Best Food** — Yamoussoukro, Côte d'Ivoire
 Téléphone / WhatsApp : **07-57-00-90-71**
 Livraison partout à Yamoussoukro.

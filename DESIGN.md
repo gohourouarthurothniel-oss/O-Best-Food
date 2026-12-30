@@ -1,4 +1,4 @@
-﻿# Maison Meree des Crêpes : direction artistique et scrollytelling
+# O'Best Food : direction artistique et scrollytelling
 
 Refonte visuelle du site existant. Les contenus, prix, photos et fonctionnalités
 (panier local, filtres, recherche, tiroir panier, formulaire WhatsApp, galerie
@@ -56,7 +56,7 @@ par ligne, avec `text-wrap: balance` sur les titres.
 Le site est une carte à parcourir, pas une publicité à scroll infini. La
 grammaire retenue est **galerie / catalogue** : le nom est un index qui saute
 aux sections, le héros est déjà l'objet numéro un avec son étiquette
-(« Crêpes Meree, 5 pièces, 4 500 FCFA »), le rail latéral est la ligne de
+(« Crêpes O'Best, 5 pièces, 4 500 FCFA »), le rail latéral est la ligne de
 crêtes du catalogue, et la clôture est une plaque d'information de livraison
 tapée comme une étiquette, avec l'action au bout.
 
@@ -161,8 +161,11 @@ Captures Playwright (Chrome) relues une par une :
   (valeurs intermédiaires puis finales), ancres Lenis calées à 84 px sur les
   sections et 0 sur les actes épinglés, filtre et panier toujours fonctionnels,
   aucune erreur console.
-- Stepper « Commander » : lecture automatique toutes les 2,8 s en vue,
-  pause au survol, au focus, au clic et pendant 6 s après défilement ;
+- Stepper « Commander » : lecture automatique toutes les ~2,2 s en vue,
+  pause au survol des contrôles, au clic et pendant 6 s après défilement ;
+  le bouton pause fige aussi le pilotage par le défilement (fond terracotta,
+  icône lecture), et la reprise manuelle a priorité sur les pauses
+  survol/focus (reprise mesurée à ~2,4 s après le clic) ;
   pilotage par le scroll vérifié (progression 0 → étape 1, 0,43 → étape 2,
   0,86 → étape 3), clics et Entrée clavier sur les nœuds et les lignes,
   faisceau positionné aux nœuds (60,70 / 160,270 / 250,470), photos et

@@ -1,6 +1,6 @@
 # Crédits, sources et licences
 
-Ce fichier recense les ressources utilisées pour le site **Maison Meree des Crêpes** et rappelle
+Ce fichier recense les ressources utilisées pour le site **O'Best Food** et rappelle
 les points à remplacer avant une mise en ligne commerciale.
 
 ---
@@ -12,7 +12,7 @@ Toutes les photos de plats, du héros, de la galerie et de l'aperçu social prov
 WebP (ou JPEG pour l'aperçu) pour les besoins du site.
 
 > **Photos d'illustration — non contractuelles.**
-> Elles ne représentent pas nécessairement les plats réellement servis par Maison Meree des Crêpes.
+> Elles ne représentent pas nécessairement les plats réellement servis par O'Best Food.
 > Elles doivent être remplacées par de vraies photos avant la mise en ligne commerciale.
 
 ### Correspondance des fichiers
@@ -103,7 +103,7 @@ Conserver les mentions de licence en cas de redistribution du dossier.
 - **Palette** : crème, terracotta, beurre, sauge et espresso, définie pour ce projet. Les valeurs
   sont centralisées en variables CSS dans `css/style.css`.
 - **Monogramme, favicons et icône Apple** : générés pour ce projet à partir de la fonte Baloo 2.
-  Ce n'est **pas** le logo officiel de Maison Meree des Crêpes. À remplacer par le logo fourni par
+  Ce n'est **pas** le logo officiel de O'Best Food. À remplacer par le logo fourni par
   le client.
 - **Image d'aperçu social (`og-image.jpg`)** : composition générée pour le projet avec la photo
   Pexels n° 31576752.
@@ -116,9 +116,9 @@ Conserver les mentions de licence en cas de redistribution du dossier.
 - **Source** : deux visuels promotionnels fournis par le client (`Info 1.jpeg`, `Info 2.jpeg`).
 - Les noms des plats, les prix en FCFA et les mentions de portion (« 5 pièces », « 2 pièces »,
   « ½ poulet », « Poulet entier », etc.) reprennent ces visuels.
-- Le slogan « Kinkin na ka discuté C'est Maison Meree » et la promesse « Livraison partout à
+- Le slogan « Kinkin na ka discuté C'est O'Best Food » et la promesse « Livraison partout à
   Yamoussoukro » proviennent également de la fiche fournie.
-- **Aucun avis, note, compteur, horaire, frais de livraison, adresse exacte ou réseau social n'a été
+- **Aucun avis, note, compteur, horaire, adresse exacte ou réseau social n'a été
   inventé.** Les informations manquantes sont masquées ou renvoyées vers WhatsApp.
 - Les descriptions de plats se limitent aux ingrédients explicitement mentionnés sur les visuels.
 
@@ -153,6 +153,6 @@ Conserver les mentions de licence en cas de redistribution du dossier.
 2. Remplacer le monogramme provisoire par le logo officiel.
 3. Confirmer que le numéro **07-57-00-90-71** est actif sur WhatsApp.
 4. Vérifier les prix, portions et descriptions auprès du gérant.
-5. Compléter l'adresse, les horaires et les frais de livraison si le client souhaite les afficher.
+5. Compléter l'adresse et les horaires si le client souhaite les afficher.
 6. Mettre à jour l'URL absolue de l'image de partage et ajouter la balise canonique après
    déploiement (voir `README.md`, section 4.4).
